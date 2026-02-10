@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Quest GBA - Aventura Pixel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-boy">
+        <!-- Tela GBA -->
+        <div id="gba-screen">
+            <!-- Tela Inicial -->
+            <div id="start-screen" class="screen active">
+                <div class="title-screen">
+                    <h1 class="pixel-title">ANIMAL QUEST</h1>
+                    <p class="pixel-subtitle">GBA EDITION</p>
+                    <div class="start-options">
+                        <div id="new-game-btn" class="menu-option">▶ NOVO JOGO</div>
+                        <div id="continue-btn" class="menu-option">▶ CONTINUAR</div>
+                    </div>
+                    <p class="press-start">Pressione ENTER para selecionar</p>
+                </div>
+            </div>
+
+            <!-- Seleção de Inicial -->
+            <div id="starter-screen" class="screen">
+                <div class="text-box">
+                    <p>Escolha seu companheiro inicial!</p>
+                </div>
+                <div id="starter-selection" class="starter-grid">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Mundo do Jogo -->
+            <div id="world-screen" class="screen">
+                <canvas id="game-canvas"></canvas>
+                
+                <!-- HUD -->
+                <div id="hud">
+                    <div class="hud-top">
+                        <div class="hud-money">$<span id="hud-money">500</span></div>
+                        <div class="hud-balls">🪤<span id="hud-balls">3</span></div>
+                    </div>
+                </div>
+
+                <!-- Menu do Jogo (pressionando ESC) -->
+                <div id="game-menu" class="game-menu hidden">
+                    <div class="menu-window">
+                        <h3>MENU</h3>
+                        <div class="menu-option" data-action="team">▶ TIME</div>
+                        <div class="menu-option" data-action="bag">▶ MOCHILA</div>
+                        <div class="menu-option" data-action="save">▶ SALVAR</div>
+                        <div class="menu-option" data-action="close">▶ FECHAR</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de Batalha -->
+            <div id="battle-screen" class="screen">
+                <div class="battle-field">
+                    <!-- Animal Inimigo -->
+                    <div class="enemy-platform">
+                        <div id="enemy-sprite" class="battle-sprite">🐺</div>
+                    </div>
+                    
+                    <!-- Animal do Jogador -->
+                    <div class="player-platform">
+                        <div id="player-sprite" class="battle-sprite player-side">🦁</div>
+                    </div>
+
+                    <!-- HUD de Batalha Inimigo -->
+                    <div class="battle-hud enemy-hud">
+                        <div class="battle-name" id="enemy-name">LOBO</div>
+                        <div class="battle-level">Nv<span id="enemy-level">5</span></div>
+                        <div class="hp-bar-container">
+                            <div class="hp-label">HP:</div>
+                            <div class="hp-bar">
+                                <div id="enemy-hp-bar" class="hp-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HUD de Batalha Jogador -->
+                    <div class="battle-hud player-hud">
+                        <div class="battle-name" id="player-battle-name">LEAO</div>
+                        <div class="battle-level">Nv<span id="player-battle-level">5</span></div>
+                        <div class="hp-bar-container">
+                            <div class="hp-label">HP:</div>
+                            <div class="hp-bar">
+                                <div id="player-hp-bar" class="hp-fill"></div>
+                            </div>
+                            <div class="hp-text"><span id="player-hp">45</span>/<span id="player-max-hp">45</span></div>
+                        </div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar">
+                                <div id="player-xp-bar" class="xp-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animação de armadilha -->
+                <div id="trap-animation" class="trap-animation hidden">
+                    <div class="rope"></div>
+                </div>
+
+                <!-- Caixa de Mensagem de Batalha -->
+                <div class="battle-text-box">
+                    <p id="battle-message">Um animal selvagem apareceu!</p>
+                </div>
+
+                <!-- Menu de Ações -->
+                <div id="battle-actions" class="battle-menu">
+                    <div class="battle-option" data-action="fight">LUTAR</div>
+                    <div class="battle-option" data-action="bag">MOCHILA</div>
+                    <div class="battle-option" data-action="pokemon">ANIMAL</div>
+                    <div class="battle-option" data-action="run">FUGIR</div>
+                </div>
+
+                <!-- Menu de Ataques -->
+                <div id="attack-menu" class="battle-menu hidden">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+
+                <!-- Menu de Troca de Animais -->
+                <div id="switch-menu" class="battle-menu switch-menu hidden">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+
+                <!-- Menu de Itens em Batalha -->
+                <div id="battle-bag-menu" class="battle-menu hidden">
+                    <div class="battle-option" data-action="use-pokeball">ARMADILHA x<span id="battle-balls">3</span></div>
+                    <div class="battle-option" data-action="use-potion">POCAO x<span id="battle-potions">2</span></div>
+                    <div class="battle-option" data-action="back">VOLTAR</div>
+                </div>
+            </div>
+
+            <!-- Tela do Time -->
+            <div id="team-screen" class="screen">
+                <div class="menu-window full">
+                    <h3>SEU TIME</h3>
+                    <div id="team-list" class="team-list">
+                        <!-- Será preenchido via JavaScript -->
+                    </div>
+                    <div class="menu-option" id="back-team-btn">▶ VOLTAR</div>
+                </div>
+            </div>
+
+            <!-- Tela da Mochila -->
+            <div id="bag-screen" class="screen">
+                <div class="menu-window full">
+                    <h3>MOCHILA</h3>
+                    <div class="bag-list">
+                        <div class="bag-item">
+                            <span>🪤 ARMADILHA</span>
+                            <span>x<span id="inv-pokeball">3</span></span>
+                        </div>
+                        <div class="bag-item">
+                            <span>💊 POCAO</span>
+                            <span>x<span id="inv-potion">2</span></span>
+                        </div>
+                        <div class="bag-item">
+                            <span>🍖 COMIDA</span>
+                            <span>x<span id="inv-food">1</span></span>
+                        </div>
+                    </div>
+                    <div class="text-box">
+                        <p>Dinheiro: $<span id="bag-money">500</span></p>
+                    </div>
+                    <div class="menu-option" id="back-bag-btn">▶ VOLTAR</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles visuais (opcional) -->
+        <div id="controls-hint">
+            <p>Use WASD ou Setas para mover | ENTER para interagir | ESC para menu</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
